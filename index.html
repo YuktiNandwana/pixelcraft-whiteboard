@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelCraft - Premium Whiteboard</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1 class="brand-name">PixelCraft ✨</h1>
+    
+    <canvas id="board" width="1000" height="600"></canvas>
+
+    <div class="floating-toolbar">
+        
+        <button class="tool-btn active-tool" data-tool="freehand" title="Freehand Pen">
+            <span class="material-icons">draw</span>
+        </button>
+        <button class="tool-btn" data-tool="rectangle" title="Rectangle">
+            <span class="material-icons">crop_square</span>
+        </button>
+        <button class="tool-btn" data-tool="circle" title="Circle">
+            <span class="material-icons">radio_button_unchecked</span>
+        </button>
+
+        <div class="separator"></div>
+
+        <div class="color-picker-wrapper" title="Change Color">
+            <div id="colorPreview" class="color-preview" style="background: #000000;"></div>
+            <input type="color" id="colorPicker" value="#000000">
+        </div>
+
+        <div class="separator"></div>
+
+        <button class="tool-btn action-btn" id="undoBtn" title="Undo">
+            <span class="material-icons">undo</span>
+        </button>
+        <button class="tool-btn action-btn" id="redoBtn" title="Redo">
+            <span class="material-icons">redo</span>
+        </button>
+        <button class="tool-btn action-btn" id="clearBtn" title="Clear Board">
+            <span class="material-icons">delete_outline</span>
+        </button>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

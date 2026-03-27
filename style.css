@@ -1,0 +1,128 @@
+/* Glossy / Glassmorphism Theme */
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Naya Premium Gradient Background taaki glass effect dikhe */
+    background: radial-gradient(circle at top left, #e0c3fc 0%, #8ec5fc 100%);
+    margin: 0;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+.brand-name {
+    color: #ffffff;
+    font-weight: 800;
+    margin-bottom: 15px;
+    font-size: 28px;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.15); /* Text pe halki shadow */
+}
+
+/* Canvas ko thoda 3D pop diya hai */
+canvas {
+    background: #ffffff;
+    border-radius: 16px; 
+    cursor: crosshair;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15); /* Deep shadow for 3D effect */
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+/* 💎 THE GLOSSY MAGIC (Glassmorphism Toolbar) 💎 */
+.floating-toolbar {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 50px; 
+    z-index: 1000;
+    
+    /* Yeh 4 lines sheesha (glass) banati hain */
+    background: rgba(255, 255, 255, 0.3); /* Transparent white */
+    backdrop-filter: blur(16px); /* Piche ki cheezon ko blur karna */
+    -webkit-backdrop-filter: blur(16px); /* Safari support */
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1); /* Soft glassy shadow */
+    border: 1px solid rgba(255, 255, 255, 0.6); /* Kaanch ki chamakti hui edge */
+}
+
+/* Tool Buttons */
+.tool-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+/* Hover karne pe glass aur zyada white ho jayega */
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+    color: #000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.tool-btn:active {
+    transform: scale(0.92);
+}
+
+/* Active Tool Highlight */
+.active-tool {
+    background: rgba(255, 255, 255, 0.8);
+    color: #1877f2;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,0.5);
+}
+
+.color-picker-wrapper {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.color-picker-wrapper:hover {
+    transform: scale(1.1);
+}
+
+.color-preview {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    pointer-events: none; 
+}
+
+#colorPicker {
+    opacity: 0;
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    cursor: pointer;
+}
+
+/* Separator Line */
+.separator {
+    width: 2px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.4); /* Separator bhi glassy */
+    margin: 0 5px;
+    border-radius: 2px;
+}
